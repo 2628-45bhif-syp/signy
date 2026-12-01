@@ -93,37 +93,64 @@ async function stopServer(child) {
   });
 }
 
+function normalizeBasePath(rawBase) {
+  if (!rawBase) return '/';
+  const trimmed = rawBase.trim().replace(/^\/+|\/+$/g, '');
+  return trimmed ? `/${trimmed}/` : '/';
+}
+
+function parseBaseArg(argv) {
+  let rawBase = '/';
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--base') {
+      const next = argv[i + 1];
+      if (!next || next.startsWith('-')) {
+        throw new Error('Missing value for --base option (e.g. --base /signy/)');
+      }
+      rawBase = next;
+      i += 1;
+    } else if (arg.startsWith('--base=')) {
+      rawBase = arg.slice('--base='.length);
+    }
+  }
+  return normalizeBasePath(rawBase);
+}
+
 async function main() {
+  const basePath = parseBaseArg(process.argv.slice(2));
   verifyDistAssets();
 
   const port = await getFreePort();
   const origin = `http://127.0.0.1:${port}`;
+  const targetUrl = `${origin}${basePath}`;
   const previewLogs = [];
 
-  const server = spawn(
-    process.execPath,
-    [
-      join(root, 'node_modules', 'vite', 'bin', 'vite.js'),
-      'preview',
-      '--host',
-      '127.0.0.1',
-      '--port',
-      String(port),
-      '--strictPort',
-    ],
-    {
-      cwd: root,
-      stdio: ['ignore', 'pipe', 'pipe'],
-    },
-  );
+  const previewArgs = [
+    join(root, 'node_modules', 'vite', 'bin', 'vite.js'),
+    'preview',
+    '--host',
+    '127.0.0.1',
+    '--port',
+    String(port),
+    '--strictPort',
+  ];
+  if (basePath !== '/') {
+    previewArgs.push('--base', basePath);
+  }
+
+  const server = spawn(process.execPath, previewArgs, {
+    cwd: root,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
 
   server.stdout.on('data', (chunk) => previewLogs.push(chunk.toString()));
   server.stderr.on('data', (chunk) => previewLogs.push(chunk.toString()));
 
   let browser;
   try {
-    await waitForServer(`${origin}/`, server);
-    console.log(`[smoke] vite preview ready at ${origin}`);
+    await waitForServer(targetUrl, server);
+    console.log(`[smoke] vite preview ready at ${targetUrl}`);
 
     browser = await chromium.launch({
       headless: true,
@@ -157,14 +184,14 @@ async function main() {
       }
     });
 
-    const mainResponse = await page.goto(`${origin}/`, {
+    const mainResponse = await page.goto(targetUrl, {
       waitUntil: 'domcontentloaded',
       timeout: 30000,
     });
 
     if (!mainResponse || mainResponse.status() !== 200) {
       throw new Error(
-        `Expected HTTP 200 on /, got ${mainResponse ? mainResponse.status() : 'no response'}`,
+        `Expected HTTP 200 on ${basePath}, got ${mainResponse ? mainResponse.status() : 'no response'}`,
       );
     }
 
@@ -201,7 +228,9 @@ async function main() {
       throw new Error(`Browser smoke check failed:\n${details.join('\n')}`);
     }
 
-    console.log('[smoke] Built app booted cleanly, Library view rendered, zero errors.');
+    console.log(
+      `[smoke] Built app booted cleanly at ${basePath}, Library view rendered, zero errors.`,
+    );
   } catch (err) {
     if (previewLogs.length > 0) {
       console.error('[smoke] vite preview output:\n' + previewLogs.join(''));

@@ -2,6 +2,7 @@
   <img src="docs/assets/hero-banner.svg" alt="Signy — Real-time Austrian Sign Language (ÖGS) browser translator" width="100%" />
   <br />
   <p>
+    <a href="https://2628-45bhif-syp.github.io/signy/"><strong>Launch Live App</strong></a> ·
     <a href="#live-demo"><strong>Live Demo</strong></a> ·
     <a href="#honest-status-whats-live-vs-whats-next"><strong>Project Status</strong></a> ·
     <a href="#benchmarks-no-cherry-picking"><strong>Benchmarks</strong></a> ·
@@ -30,6 +31,9 @@ Existing sign-recognition demos miss half the language because they only watch h
 ---
 
 ## Live Demo
+
+> **Try Signy live in your browser (HTTPS):** **[https://2628-45bhif-syp.github.io/signy/](https://2628-45bhif-syp.github.io/signy/)**  
+> Auto-deployed from verified `main` releases via GitHub Pages for real desktop and mobile WebRTC camera testing.
 
 Every frame below comes from the **actual Signy React frontend** running locally in Chromium against a real ÖGS sign video (*"Rettung"*), with all three MediaPipe Web Workers detecting landmarks and updating live coordinates in real time:
 
