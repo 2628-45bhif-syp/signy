@@ -23,6 +23,6 @@
 
 ## 5. CI Verification & GitHub Ruleset Activation
 
-- [ ] 5.1 Run full local quality gate (`cd frontend && npm ci && npm run lint && npm run build && npm test && npm run test:smoke`), commit and push `ci/branch-protection-gate`, open a PR to `dev`, and verify `Frontend Quality Gate` passes on GitHub Actions
-- [ ] 5.2 Merge the green PR into `dev` (retaining branch `ci/branch-protection-gate`) and verify `dev` shows a green `Frontend Quality Gate` run on GitHub
-- [ ] 5.3 Create and activate GitHub Repository Rulesets `Protect dev` (PR required, `Frontend Quality Gate` required, 0 approvals, no force-push/delete, empty bypass list) and `Protect main` (PR required, `Frontend Quality Gate` required, 1 Code Owner approval, dismiss stale reviews, no force-push/delete, empty bypass list) via `gh api`, and verify both rulesets are active via `gh api repos/2628-45bhif-syp/signy/rulesets`
+- [x] 5.1 Run full local quality gate (`cd frontend && npm ci && npm run lint && npm run build && npm test && npm run test:smoke`), commit and push `ci/branch-protection-gate`, open a PR to `dev`, and verify `Frontend Quality Gate` passes on GitHub Actions
+- [x] 5.2 Merge the green PR into `dev` (retaining branch `ci/branch-protection-gate`) and verify `dev` shows a green `Frontend Quality Gate` run on GitHub
+- [x] 5.3 Create and activate GitHub Repository Rulesets `Protect dev` (PR required, `Frontend Quality Gate` required, 0 approvals, no force-push/delete, empty bypass list) and `Protect main` (PR required, `Frontend Quality Gate` required, 1 Code Owner approval, dismiss stale reviews, no force-push/delete, empty bypass list) via `gh api`, and verify both rulesets are active via `gh api repos/2628-45bhif-syp/signy/rulesets`
