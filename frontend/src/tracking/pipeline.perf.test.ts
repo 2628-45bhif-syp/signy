@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createTracker } from './createTracker';
+import { createHolisticTracker, createTracker } from './createTracker';
 import { drawFrame } from './drawFrame';
 import { selectHandPoint, selectHeadPoint } from './hands';
-import { mapResult } from './mapResult';
 import {
   formatPipelineSummaryTable,
   summarizePipelineTimings,
@@ -78,16 +77,15 @@ async function seekVideo(video: HTMLVideoElement, timeSec: number): Promise<void
 
 describe('Camera & Tracking Pipeline Performance Benchmark (#16)', () => {
   it(
-    'benchmarks all stages of the 640x480 tracking pipeline and asserts processing stages are below 33 ms (p95)',
+    'benchmarks optimized parallel-worker 640x480 pipeline with full unpruned landmarks and asserts app processing < 33 ms (p95)',
     async () => {
       const tracker = await createTracker();
       const sourceVideo = await loadVideoFixture(VIDEO_FIXTURE_URL);
 
-      // Render each video frame onto a 640x480 frame buffer matching the WebRTC camera constraints
       const captureCanvas = document.createElement('canvas');
       captureCanvas.width = FRAME_WIDTH;
       captureCanvas.height = FRAME_HEIGHT;
-      const captureCtx = captureCanvas.getContext('2d')!;
+      const captureCtx = captureCanvas.getContext('2d', { alpha: false })!;
       captureCtx.drawImage(sourceVideo, 0, 0, FRAME_WIDTH, FRAME_HEIGHT);
 
       const canvas = document.createElement('canvas');
@@ -95,7 +93,8 @@ describe('Camera & Tracking Pipeline Performance Benchmark (#16)', () => {
       canvas.height = FRAME_HEIGHT;
 
       try {
-        expect(tracker.detectRaw).toBeTypeOf('function');
+        expect(tracker.mode).toBe('parallel-workers');
+        expect(tracker.detectAsync).toBeTypeOf('function');
 
         let syntheticTimestampMs = 1000;
         const totalFrames = WARMUP_FRAMES + MEASURED_FRAMES;
@@ -107,7 +106,10 @@ describe('Camera & Tracking Pipeline Performance Benchmark (#16)', () => {
           totalMs: [],
         };
 
-        let framesWithDetections = 0;
+        let framesWithFace = 0;
+        let framesWithBlendshapes = 0;
+        let framesWithPose = 0;
+        let framesWithHands = 0;
 
         for (let i = 0; i < totalFrames; i++) {
           await seekVideo(sourceVideo, (i * 1) / 30);
@@ -115,13 +117,9 @@ describe('Camera & Tracking Pipeline Performance Benchmark (#16)', () => {
           syntheticTimestampMs += 33.333;
 
           const t0 = performance.now();
-          const rawResult = tracker.detectRaw!(
-            captureCanvas as unknown as HTMLVideoElement,
-            syntheticTimestampMs,
-          );
+          const frame = await tracker.detectAsync!(captureCanvas, syntheticTimestampMs);
           const t1 = performance.now();
 
-          const frame = mapResult(rawResult, syntheticTimestampMs);
           selectHeadPoint(frame);
           selectHandPoint(frame, 'left');
           selectHandPoint(frame, 'right');
@@ -136,26 +134,26 @@ describe('Camera & Tracking Pipeline Performance Benchmark (#16)', () => {
             timings.drawMs.push(t3 - t2);
             timings.totalMs.push(t3 - t0);
 
-            if (
-              frame.pose.length > 0 ||
-              frame.face.length > 0 ||
-              frame.leftHand.length > 0 ||
-              frame.rightHand.length > 0
-            ) {
-              framesWithDetections++;
-            }
+            if (frame.face.length === 478) framesWithFace++;
+            if (frame.blendshapes.length === 52) framesWithBlendshapes++;
+            if (frame.pose.length === 33) framesWithPose++;
+            if (frame.leftHand.length === 21 || frame.rightHand.length === 21) framesWithHands++;
           }
         }
 
         const summary = summarizePipelineTimings(timings);
         const report = formatPipelineSummaryTable(summary, tracker.delegate);
-        console.info(`\n${report}\n`);
+        console.info(`\n[Parallel 3-Worker Pipeline]\n${report}\n`);
+        console.info(
+          `Detections (of ${MEASURED_FRAMES}): face(478)=${framesWithFace}, blendshapes(52)=${framesWithBlendshapes}, pose(33)=${framesWithPose}, hands(21)=${framesWithHands}`,
+        );
 
         expect(summary.total.count).toBe(MEASURED_FRAMES);
-        expect(framesWithDetections).toBeGreaterThan(0);
+        expect(framesWithFace).toBeGreaterThan(0);
+        expect(framesWithBlendshapes).toBeGreaterThan(0);
+        expect(framesWithPose).toBeGreaterThan(0);
+        expect(framesWithHands).toBeGreaterThan(0);
 
-        // Assert our pipeline processing stages (mapping, coordinate extraction, and canvas rendering)
-        // stay well under the 33 ms (30 FPS) frame budget at the 95th percentile
         expect(summary.mapping.p95).toBeLessThan(FRAME_BUDGET_MS);
         expect(summary.draw.p95).toBeLessThan(FRAME_BUDGET_MS);
         expect(summary.appProcessing.p95).toBeLessThan(FRAME_BUDGET_MS);
@@ -164,4 +162,56 @@ describe('Camera & Tracking Pipeline Performance Benchmark (#16)', () => {
       }
     },
   );
+
+  it('verifies handedness alignment between parallel workers and HolisticLandmarker on sign fixture', async () => {
+    const [parallel, holistic] = await Promise.all([
+      createTracker(),
+      createHolisticTracker(),
+    ]);
+    const sourceVideo = await loadVideoFixture(VIDEO_FIXTURE_URL);
+    const captureCanvas = document.createElement('canvas');
+    captureCanvas.width = FRAME_WIDTH;
+    captureCanvas.height = FRAME_HEIGHT;
+    const captureCtx = captureCanvas.getContext('2d', { alpha: false })!;
+
+    try {
+      let checked = 0;
+      let matched = 0;
+      let ts = 1000;
+
+      for (let i = 0; i < 15; i++) {
+        await seekVideo(sourceVideo, 0.3 + (i * 1) / 30);
+        captureCtx.drawImage(sourceVideo, 0, 0, FRAME_WIDTH, FRAME_HEIGHT);
+        ts += 33.333;
+
+        const [pFrame, hFrame] = await Promise.all([
+          parallel.detectAsync!(captureCanvas, ts),
+          Promise.resolve(holistic.detect(captureCanvas as unknown as HTMLVideoElement, ts)),
+        ]);
+
+        const pLeft = selectHandPoint(pFrame, 'left');
+        const hLeft = selectHandPoint(hFrame, 'left');
+        const pRight = selectHandPoint(pFrame, 'right');
+        const hRight = selectHandPoint(hFrame, 'right');
+
+        if (pLeft && hLeft) {
+          checked++;
+          const dist = Math.hypot(pLeft.x - hLeft.x, pLeft.y - hLeft.y);
+          if (dist < 0.15) matched++;
+        }
+        if (pRight && hRight) {
+          checked++;
+          const dist = Math.hypot(pRight.x - hRight.x, pRight.y - hRight.y);
+          if (dist < 0.15) matched++;
+        }
+      }
+
+      console.info(`Handedness alignment check: ${matched}/${checked} matched within 0.15 norm dist`);
+      expect(checked).toBeGreaterThan(0);
+      expect(matched / checked).toBeGreaterThanOrEqual(0.8);
+    } finally {
+      parallel.close();
+      holistic.close();
+    }
+  });
 });
