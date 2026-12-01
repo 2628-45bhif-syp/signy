@@ -44,15 +44,16 @@ All git commits MUST follow the Conventional Commits specification:
 - **Long-Lived Branches & Executable Stability**:
   - `main`: Production/release branch representing verified sprint milestones.
   - `dev`: Primary integration branch for ongoing sprint development.
-  - **Strict Invariant**: Both `main` and `dev` MUST build and run without errors at all times. Never push or merge broken code to `main` or `dev`.
+  - **Strict Invariant**: Both `main` and `dev` MUST build and run without errors at all times. Both branches are protected by GitHub Repository Rulesets with no admin bypass: direct pushes, force-pushes, and branch deletions are blocked; all merges MUST go through a Pull Request that passes the required `Frontend Quality Gate` CI check (`.github/workflows/ci.yml`).
 - **Issue Branch Naming & Flow**:
   - Branch from `dev` for every user story or task using `<type>/<issue-number>-<short-description>`, where `<type>` matches the Conventional Commits types above (`feat`, `fix`, `docs`, `chore`, `refactor`, `ci`, `test`).
   - Examples: `feat/25-head-tracking`, `fix/30-camera-crash`, `docs/18-backlog-hierarchy`.
-  - When a user story or task is complete and verified executable, merge the branch back into `dev`.
+  - When a user story or task is complete and verified executable locally, push the branch and open a Pull Request into `dev`. Merging into `dev` requires `Frontend Quality Gate` to pass (0 manual approvals required).
 - **Sprint Release Flow (`dev -> main`)**:
-  - Prior to each sprint review, verify `dev` is stable and merge `dev` directly into `main`.
-  - Tag the release commit on `main` using semantic versioning (`vX.Y.Z`, e.g., `v0.1.0`, `v0.2.0`).
+  - Prior to each sprint review, verify `dev` is stable and open a Pull Request from `dev` into `main` (a teammate should open the PR because GitHub forbids self-approval).
+  - Merging into `main` requires `Frontend Quality Gate` to pass (up-to-date with `main`) AND 1 Code Owner approval from `@adirnberger-htl` (`.github/CODEOWNERS`; stale approvals dismissed on push).
+  - After merging, tag the release commit on `main` using semantic versioning (`vX.Y.Z`, e.g., `v0.1.0`, `v0.2.0`) and push the tag directly (`git push origin vX.Y.Z`).
 - **Hotfix Flow**:
-  - If a critical bug is discovered on `main`, branch from `main` using `fix/<issue-number>-<short-description>` (or `hotfix/<version>-<short-description>`), fix and verify, then merge into both `main` and `dev`.
+  - If a critical bug is discovered on `main`, branch from `main` using `fix/<issue-number>-<short-description>` (or `hotfix/<version>-<short-description>`), fix and verify, then open Pull Requests into both `main` (CI gate + `@adirnberger-htl` Code Owner approval) and `dev` (CI gate).
 - **Branch Retention Policy**:
-  - Do **NOT** delete merged branches unless explicitly requested, preserving commit and branch history for project grading.
+  - Do **NOT** delete merged branches unless explicitly requested (never pass `--delete-branch` when merging PRs), preserving commit and branch history for project grading.
