@@ -71,18 +71,25 @@ Analyze non-manual facial expressions, emotions, and head movements from MediaPi
 
 ### 1.1 [USER STORY] #26 Facial expression and emotion panel
 **User Story**  
-As a user I want the app to analyze facial expressions and emotions from the camera feed and display them in a live panel below the camera because I want immediate visual feedback on the detected emotional and non-manual state of the person signing.
+As a user I want the app to analyze facial expressions and emotional tone from the camera feed and display them in a live panel below the camera because I want immediate visual feedback on the detected grammatical non-manual markers and affective state of the person signing.
 
 **Acceptance Criteria**
-- [ ] At least 3 core facial/emotional states (e.g., question / raised eyebrows, negation / head shake, neutral / statement) are interpreted from MediaPipe face blendshapes and landmarks
-- [ ] A readout panel below the live camera view displays the currently detected facial expression / emotion in real time
-- [ ] Displays `"Not detected"` when no face is visible in the camera frame
+- [ ] Classifies 2 orthogonal channels from MediaPipe face blendshapes and landmarks without adding an extra ML model (`< 0.5 ms` JS overhead inside the 33 ms frame budget):
+  - **Grammar (`sentenceType`):** `statement` (neutral), `question` (raised eyebrows), `negation` (lateral head shake)
+  - **Tone (`tone`):** `neutral`, `positive` (Duchenne smile), `urgent` (furrowed/distress tension)
+- [ ] Temporal smoothing / hysteresis prevents 30 FPS flicker and mouthing false positives
+- [ ] A readout panel below the live camera view displays the active grammatical state and emotional tone in real time
+- [ ] Displays `"Not detected"` when no face is visible in the camera frame or tracking is disabled
 
 **Effort Estimation:** 3 - Medium | **Priority:** 4 - High
 
 **Tasks**
-- [ ] **#32** `[TASK] Classify 3 core facial states from MediaPipe blendshapes` (`feat/32-...`)
-- [ ] **#33** `[TASK] Add live facial expression and emotion panel below camera` (`feat/33-...`)
+- [ ] **#32** `[TASK] Score static facial blendshapes for question, positive, and urgent cues` (`feat/32-blendshape-expression-scorer`)
+- [ ] **#36** `[TASK] Detect lateral head shake from face landmarks using 2D yaw proxy` (`feat/36-head-shake-detector`)
+- [ ] **#37** `[TASK] Combine facial cues into hysteresis-smoothed state classifier` (`feat/37-facial-state-classifier`)
+- [ ] **#38** `[TASK] Add useFacialExpression hook for live TrackingFrame stream` (`feat/38-use-facial-expression-hook`)
+- [ ] **#33** `[TASK] Add live facial expression and emotion readout panel component` (`feat/33-facial-expression-panel`)
+- [ ] **#39** `[TASK] Wire facial expression panel into LiveCamera with perf and spec coverage` (`feat/39-integrate-facial-panel`)
 
 ### 1.2 [USER STORY] #4 Facial expression as grammar
 **User Story**  
