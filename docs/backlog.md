@@ -84,7 +84,7 @@ As a user I want the app to analyze facial expressions and emotional tone from t
 **Effort Estimation:** 3 - Medium | **Priority:** 4 - High
 
 **Tasks**
-- [ ] **#32** `[TASK] Score static facial blendshapes for question, positive, and urgent cues` (`feat/32-blendshape-expression-scorer`)
+- [x] **#32** `[TASK] Score static facial blendshapes for question, positive, and urgent cues` (`feat/32-blendshape-expression-scorer`) *(Closed)*
 - [ ] **#36** `[TASK] Detect lateral head shake from face landmarks using 2D yaw proxy` (`feat/36-head-shake-detector`)
 - [ ] **#37** `[TASK] Combine facial cues into hysteresis-smoothed state classifier` (`feat/37-facial-state-classifier`)
 - [ ] **#38** `[TASK] Add useFacialExpression hook for live TrackingFrame stream` (`feat/38-use-facial-expression-hook`)

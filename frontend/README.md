@@ -49,6 +49,12 @@ Signy performs client-side multimodal landmark extraction using MediaPipe Holist
   - Attempts `GPU` delegate (WebGL/WebGPU) first and automatically falls back to `CPU` if GPU acceleration is unsupported.
 - **`drawFrame.ts`**:
   - Renders skeleton lines and landmark points on an HTML `<canvas>` element using MediaPipe's `DrawingUtils`.
+- **`facialExpressions.ts`** *(Issue #32)*:
+  - Pure, stateless TypeScript module (zero React or extra ML dependencies) exporting the shared facial expression types (`SentenceType`, `EmotionalTone`, `StaticBlendshapeScores`, `FacialExpressionState`) and formula weights (`EXPRESSION_SCORE_WEIGHTS`).
+  - `scoreStaticExpressions(frame)` performs a single-pass scan over MediaPipe's 52 facial blendshapes, averages bilateral `*Left`/`*Right` pairs as `(Left + Right) / 2` for horizontal mirror invariance, defaults missing/non-finite categories to `0`, returns `null` when `frame` is `null` or `face`/`blendshapes` are empty, and computes normalized `[0, 1]` scores for:
+    - `question`: raised eyebrows (`browInnerUp`, `browOuterUp`, `eyeWide`) gated by low `browDown`
+    - `positive`: warm Duchenne smile coupling `mouthSmile` with `eyeSquint`/`cheekSquint`
+    - `urgent`: stronger of furrowed brow tension (`browDown` + `noseSneer`/`eyeSquint`) and distress (`browInnerUp` + `mouthFrown`)
 
 ### React Integration (`src/hooks/useTracker.ts`)
 - Manages tracker lifecycle and frame processing loop via `requestVideoFrameCallback` (with fallback to `requestAnimationFrame`).
