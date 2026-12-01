@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createTracker } from '../tracking/createTracker';
 import { drawFrame } from '../tracking/drawFrame';
 import type { Tracker, TrackingDelegate, TrackingFrame } from '../tracking/types';
@@ -8,12 +8,16 @@ export interface UseTrackerOptions {
   drawSkeleton?: boolean;
 }
 
+export type FrameListener = (frame: TrackingFrame | null) => void;
+
 export interface UseTrackerResult {
   tracker: Tracker | null;
   delegate: TrackingDelegate | null;
   isLoading: boolean;
   error: string | null;
   lastFrame: TrackingFrame | null;
+  /** Subscribe to live TrackingFrames without coupling to parent React re-renders. */
+  subscribeFrame?: (listener: FrameListener) => () => void;
 }
 
 export function useTracker(
@@ -28,9 +32,25 @@ export function useTracker(
   const [error, setError] = useState<string | null>(null);
   const [lastFrame, setLastFrame] = useState<TrackingFrame | null>(null);
   const drawSkeletonRef = useRef<boolean>(drawSkeleton);
-  drawSkeletonRef.current = drawSkeleton;
+
+  const listenersRef = useRef<Set<FrameListener>>(new Set());
+
+  const emitFrame = useCallback((frame: TrackingFrame | null) => {
+    setLastFrame(frame);
+    for (const listener of listenersRef.current) {
+      listener(frame);
+    }
+  }, []);
+
+  const subscribeFrame = useCallback((listener: FrameListener) => {
+    listenersRef.current.add(listener);
+    return () => {
+      listenersRef.current.delete(listener);
+    };
+  }, []);
 
   useEffect(() => {
+    drawSkeletonRef.current = drawSkeleton;
     if (!drawSkeleton && canvasRef.current) {
       drawFrame(canvasRef.current, null);
     }
@@ -39,9 +59,6 @@ export function useTracker(
   useEffect(() => {
     let cancelled = false;
     let created: Tracker | null = null;
-
-    setIsLoading(true);
-    setError(null);
 
     createTracker().then(
       (t) => {
@@ -75,7 +92,7 @@ export function useTracker(
     const canvas = canvasRef.current;
 
     if (!enabled || !tracker || !video || !canvas) {
-      setLastFrame(null);
+      emitFrame(null);
       if (canvas) {
         drawFrame(canvas, null);
       }
@@ -85,27 +102,60 @@ export function useTracker(
     let stopped = false;
     let handle = 0;
     let lastTimestamp = -1;
+    let inFlight = false;
     const useVideoFrames =
       'requestVideoFrameCallback' in video &&
       typeof (video as HTMLVideoElement & { requestVideoFrameCallback?: unknown })
         .requestVideoFrameCallback === 'function';
 
+    const syncCanvasDimensions = () => {
+      if (canvas.width !== video.videoWidth) {
+        canvas.width = video.videoWidth;
+      }
+      if (canvas.height !== video.videoHeight) {
+        canvas.height = video.videoHeight;
+      }
+    };
+
+    const handleFrameResult = (frame: TrackingFrame) => {
+      if (stopped) return;
+      emitFrame(frame);
+      if (drawSkeletonRef.current) {
+        drawFrame(canvas, frame);
+      }
+    };
+
     const tick = () => {
       if (stopped) return;
 
       const timestamp = performance.now();
-      if (video.readyState >= 2 && video.videoWidth > 0 && timestamp > lastTimestamp) {
+      if (
+        !inFlight &&
+        video.readyState >= 2 &&
+        video.videoWidth > 0 &&
+        timestamp > lastTimestamp
+      ) {
         lastTimestamp = timestamp;
-        if (canvas.width !== video.videoWidth) {
-          canvas.width = video.videoWidth;
-        }
-        if (canvas.height !== video.videoHeight) {
-          canvas.height = video.videoHeight;
-        }
+        syncCanvasDimensions();
 
-        const frame = tracker.detect(video, timestamp);
-        setLastFrame(frame);
-        drawFrame(canvas, drawSkeletonRef.current ? frame : null);
+        if (tracker.detectAsync) {
+          inFlight = true;
+          tracker.detectAsync(video, timestamp).then(
+            (frame) => {
+              inFlight = false;
+              handleFrameResult(frame);
+            },
+            (err: unknown) => {
+              inFlight = false;
+              if (!stopped) {
+                console.warn('Async tracking frame failed', err);
+              }
+            },
+          );
+        } else {
+          const frame = tracker.detect(video, timestamp);
+          handleFrameResult(frame);
+        }
       }
 
       schedule();
@@ -137,10 +187,10 @@ export function useTracker(
       } else {
         cancelAnimationFrame(handle);
       }
-      setLastFrame(null);
+      emitFrame(null);
       drawFrame(canvas, null);
     };
-  }, [enabled, tracker, videoRef, canvasRef]);
+  }, [enabled, tracker, videoRef, canvasRef, emitFrame]);
 
-  return { tracker, delegate, isLoading, error, lastFrame };
+  return { tracker, delegate, isLoading, error, lastFrame, subscribeFrame };
 }

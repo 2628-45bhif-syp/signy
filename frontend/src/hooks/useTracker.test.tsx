@@ -117,7 +117,72 @@ describe('useTracker', () => {
     expect(result.current.lastFrame).toBe(fakeFrame);
   });
 
-  it('continues updating lastFrame while clearing canvas when drawSkeleton is false', async () => {
+  it('uses detectAsync when provided and skips overlapping ticks while in flight', async () => {
+    const video = document.createElement('video');
+    Object.defineProperty(video, 'readyState', { value: 4, configurable: true });
+    Object.defineProperty(video, 'videoWidth', { value: 640, configurable: true });
+    Object.defineProperty(video, 'videoHeight', { value: 480, configurable: true });
+
+    const canvas = document.createElement('canvas');
+    const videoRef = { current: video };
+    const canvasRef = { current: canvas };
+
+    const fakeFrame: TrackingFrame = {
+      timestampMs: 789,
+      face: [{ x: 0.5, y: 0.5, z: 0, visibility: 1 }],
+      blendshapes: [],
+      pose: [],
+      leftHand: [],
+      rightHand: [],
+    };
+
+    let resolveDetect!: (frame: TrackingFrame) => void;
+    const mockDetectAsync = vi.fn().mockImplementation(
+      () =>
+        new Promise<TrackingFrame>((resolve) => {
+          resolveDetect = resolve;
+        }),
+    );
+
+    mockTrackerInstance = {
+      delegate: 'CPU',
+      mode: 'parallel-workers',
+      detect: mockDetect,
+      detectAsync: mockDetectAsync,
+      close: mockClose,
+    };
+
+    let frameCallback: FrameRequestCallback | null = null;
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      frameCallback = cb;
+      return 1;
+    });
+
+    const { result } = renderHook(() => useTracker(videoRef, canvasRef));
+
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    // Trigger two ticks before the first async detection resolves
+    act(() => {
+      frameCallback?.(100);
+      frameCallback?.(116);
+    });
+
+    expect(mockDetectAsync).toHaveBeenCalledTimes(1);
+    expect(mockDetect).not.toHaveBeenCalled();
+
+    await act(async () => {
+      resolveDetect(fakeFrame);
+      await Promise.resolve();
+    });
+
+    expect(result.current.lastFrame).toBe(fakeFrame);
+    expect(mockDrawFrame).toHaveBeenCalledWith(canvas, fakeFrame);
+  });
+
+  it('continues updating lastFrame without redundant per-frame canvas clears when drawSkeleton is false', async () => {
     const video = document.createElement('video');
     Object.defineProperty(video, 'readyState', { value: 4, configurable: true });
     Object.defineProperty(video, 'videoWidth', { value: 640, configurable: true });
@@ -151,6 +216,8 @@ describe('useTracker', () => {
       await Promise.resolve();
     });
 
+    // Canvas was already cleared once when drawSkeleton started false
+    expect(mockDrawFrame).toHaveBeenCalledWith(canvas, null);
     mockDrawFrame.mockClear();
 
     act(() => {
@@ -158,7 +225,8 @@ describe('useTracker', () => {
     });
 
     expect(mockDetect).toHaveBeenCalledWith(video, expect.any(Number));
-    expect(mockDrawFrame).toHaveBeenCalledWith(canvas, null);
+    // No redundant clearRect per frame while skeleton is hidden
+    expect(mockDrawFrame).not.toHaveBeenCalled();
     expect(result.current.lastFrame).toBe(fakeFrame);
   });
 

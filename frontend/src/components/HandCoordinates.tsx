@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { selectHandPoint, selectHeadPoint, type HandPoint } from '../tracking/hands';
 import type { TrackingFrame } from '../tracking/types';
 
@@ -11,8 +12,29 @@ const PANELS: {
   { id: 'hand-right', label: 'Right hand', select: (f) => selectHandPoint(f, 'right') },
 ];
 
+function formatPoint(point: HandPoint | null): string | null {
+  return point ? `${point.x.toFixed(3)}:${point.y.toFixed(3)}` : null;
+}
+
+function areCoordinatePropsEqual(
+  prev: { frame: TrackingFrame | null },
+  next: { frame: TrackingFrame | null },
+): boolean {
+  if (prev.frame === next.frame) return true;
+  for (const { select } of PANELS) {
+    if (formatPoint(select(prev.frame)) !== formatPoint(select(next.frame))) {
+      return false;
+    }
+  }
+  return true;
+}
+
 /** Live x/y of head and both hands (y: up = higher), or "Not detected". */
-export function HandCoordinates({ frame }: { frame: TrackingFrame | null }) {
+export const HandCoordinates = memo(function HandCoordinates({
+  frame,
+}: {
+  frame: TrackingFrame | null;
+}) {
   return (
     <div className="hand-coordinates" aria-label="Live tracking coordinates">
       {PANELS.map(({ id, label, select }) => {
@@ -34,4 +56,4 @@ export function HandCoordinates({ frame }: { frame: TrackingFrame | null }) {
       })}
     </div>
   );
-}
+}, areCoordinatePropsEqual);

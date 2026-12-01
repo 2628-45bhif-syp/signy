@@ -38,3 +38,36 @@ All git commits MUST follow the Conventional Commits specification:
   - `docs: update system specification`
   - `chore: clean up project structure`
   - `refactor(pitch): streamline presentation slides`
+
+## Git Branching Strategy
+
+- **Long-Lived Branches & Executable Stability**:
+  - `main`: Production/release branch representing verified sprint milestones.
+  - `dev`: Primary integration branch for ongoing sprint development.
+  - **Strict Invariant**: Both `main` and `dev` MUST build and run without errors at all times. Both branches are protected by GitHub Repository Rulesets with no admin bypass: direct pushes, force-pushes, and branch deletions are blocked; all merges MUST go through a Pull Request that passes the required `Frontend Quality Gate` CI check (`.github/workflows/ci.yml`).
+- **Issue Branch Naming & Flow**:
+  - Branch from `dev` for every user story or task using `<type>/<issue-number>-<short-description>`, where `<type>` matches the Conventional Commits types above (`feat`, `fix`, `docs`, `chore`, `refactor`, `ci`, `test`).
+  - Examples: `feat/25-head-tracking`, `fix/30-camera-crash`, `docs/18-backlog-hierarchy`.
+  - When a user story or task is complete and verified executable locally, push the branch and open a Pull Request into `dev`. Merging into `dev` requires `Frontend Quality Gate` to pass (0 manual approvals required).
+- **Sprint Release Flow (`dev -> main`)**:
+  - Prior to each sprint review, verify `dev` is stable and open a Pull Request from `dev` into `main` (a teammate should open the PR because GitHub forbids self-approval).
+  - Merging into `main` requires `Frontend Quality Gate` to pass (up-to-date with `main`) AND 1 Code Owner approval from `@adirnberger-htl` (`.github/CODEOWNERS`; stale approvals dismissed on push).
+  - After merging, tag the release commit on `main` using semantic versioning (`vX.Y.Z`, e.g., `v0.1.0`, `v0.2.0`) and push the tag directly (`git push origin vX.Y.Z`).
+- **Hotfix Flow**:
+  - If a critical bug is discovered on `main`, branch from `main` using `fix/<issue-number>-<short-description>` (or `hotfix/<version>-<short-description>`), fix and verify, then open Pull Requests into both `main` (CI gate + `@adirnberger-htl` Code Owner approval) and `dev` (CI gate).
+- **Branch Retention Policy**:
+  - Do **NOT** delete merged branches unless explicitly requested (never pass `--delete-branch` when merging PRs), preserving commit and branch history for project grading.
+
+## OpenSpec Subagent & Model Routing
+
+Prefer delegating heavy OpenSpec execution phases to subagents (instead of patching generated `.agents/skills/openspec-*/SKILL.md` files, which `openspec update` overwrites) while keeping interactive planning inline:
+
+| OpenSpec Workflow | Execution Mode | Recommended Model | Notes |
+|---|---|---|---|
+| `openspec-apply-change` | **Subagent** (`self`) | `inherit` / `pro` (code/complex) or `flash` (docs/simple) | Keeps build/test noise out of main context; use `Workspace: "share"` whenever another writing agent is active |
+| `openspec-archive-change` | **Subagent** (`self`) | `flash` | Mechanical delta sync, archive move, and CLI validation |
+| `openspec-sync-specs` | **Subagent** (`self`) | `flash` | Structured delta-to-main spec merge |
+| `openspec-explore` | **Subagent** (`research` / `self`) for deep research; **inline** for interactive Q&A | `pro` (deep research) / `inherit` (inline) | Read-only; use subagent for broad audits, keep inline when iterating back-and-forth with the user |
+| `openspec-propose` / `openspec-update-change` | **Inline** (default) | `inherit` / `pro` | Depends on live conversation context and clarifying questions |
+
+- **Workspace Safety**: Never run two writing subagents concurrently in `Workspace: "inherit"`; assign `Workspace: "share"` (isolated git worktree) to avoid branch/commit collisions.

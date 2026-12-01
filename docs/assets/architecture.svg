@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 388" width="1120" height="388" role="img" aria-label="Signy client-side architecture diagram showing parallel MediaPipe tracking, GAD, German synthesis, Text and TTS, plus Microphone Web Speech STT into Two-Way Dialog">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#0f1623"/>
+    </linearGradient>
+    <radialGradient id="archAura" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6366f1"/>
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Backdrop -->
+  <rect x="2" y="2" width="1116" height="384" rx="20" fill="url(#archBg)" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1116" height="384" rx="20" fill="url(#archAura)"/>
+
+  <!-- Header -->
+  <g transform="translate(44, 34)">
+    <text x="0" y="16" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6">CLIENT-SIDE PIPELINE</text>
+    <text x="0" y="45" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.4">Browser Architecture</text>
+  </g>
+
+  <!-- Top-Right Privacy Pill -->
+  <g transform="translate(808, 42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <rect x="0" y="0" width="268" height="34" rx="17" fill="#10b981" fill-opacity="0.10" stroke="#10b981" stroke-opacity="0.42" stroke-width="1.2"/>
+    <circle cx="19" cy="17" r="4" fill="#10b981"/>
+    <text x="33" y="21.5" fill="#6ee7b7" font-size="11.5" font-weight="700">100% In-Browser · Zero Uploads</text>
+  </g>
+
+  <!-- ==================== TOP ROW: SIGN -> SPEECH ==================== -->
+  <!-- 1. Camera (WebRTC) (x=44..188, w=144) -->
+  <g transform="translate(44, 114)">
+    <rect x="0" y="0" width="144" height="130" rx="14" fill="#0f1623" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.3"/>
+    <rect x="51" y="18" width="42" height="42" rx="11" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.35"/>
+    <g transform="translate(60, 27)" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="14" height="14" rx="2.5"/>
+      <path d="M16 9.5l5-3v11l-5-3"/>
+    </g>
+    <text x="72" y="84" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Camera</text>
+    <text x="72" y="106" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" text-anchor="middle">WebRTC</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M188 179 H210" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrSky)"/>
+
+  <!-- 2. Parallel MediaPipe (x=216..436, w=220) -->
+  <g transform="translate(216, 102)">
+    <rect x="0" y="0" width="220" height="154" rx="14" fill="#0f1623" stroke="#3b82f6" stroke-opacity="0.48" stroke-width="1.3"/>
+    <text x="110" y="25" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Parallel MediaPipe</text>
+
+    <rect x="14" y="38" width="192" height="28" rx="8" fill="#090d16" stroke="#f472b6" stroke-opacity="0.38"/>
+    <circle cx="28" cy="52" r="3.5" fill="#f472b6"/>
+    <circle cx="38" cy="52" r="3.5" fill="#fb923c"/>
+    <text x="52" y="56.5" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">Hands</text>
+
+    <rect x="14" y="74" width="192" height="28" rx="8" fill="#090d16" stroke="#38bdf8" stroke-opacity="0.42"/>
+    <circle cx="28" cy="88" r="3.5" fill="#38bdf8"/>
+    <text x="42" y="92.5" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">Face + Blendshapes</text>
+
+    <rect x="14" y="110" width="192" height="28" rx="8" fill="#090d16" stroke="#10b981" stroke-opacity="0.38"/>
+    <circle cx="28" cy="124" r="3.5" fill="#10b981"/>
+    <text x="42" y="128.5" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">Pose</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M436 179 H458" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrSky)"/>
+
+  <!-- 3. GAD (~0.8 s Pause) (x=464..628, w=164) -->
+  <g transform="translate(464, 114)">
+    <rect x="0" y="0" width="164" height="130" rx="14" fill="#0f1623" stroke="#fb923c" stroke-opacity="0.48" stroke-width="1.3"/>
+    <rect x="61" y="18" width="42" height="42" rx="11" fill="#fb923c" fill-opacity="0.12" stroke="#fb923c" stroke-opacity="0.38"/>
+    <g transform="translate(70, 27)" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="9"/>
+      <line x1="9.5" y1="8.5" x2="9.5" y2="15.5"/>
+      <line x1="14.5" y1="8.5" x2="14.5" y2="15.5"/>
+    </g>
+    <text x="82" y="84" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15" font-weight="700" text-anchor="middle">GAD</text>
+    <text x="82" y="106" fill="#fdba74" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" text-anchor="middle">~0.8 s Pause</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M628 179 H650" fill="none" stroke="#6366f1" stroke-width="1.8" marker-end="url(#arrIndigo)"/>
+
+  <!-- 4. German Synthesis (temp <= 0.2) (x=656..852, w=196) -->
+  <g transform="translate(656, 114)">
+    <rect x="0" y="0" width="196" height="130" rx="14" fill="#0f1623" stroke="#6366f1" stroke-opacity="0.50" stroke-width="1.3"/>
+    <rect x="77" y="18" width="42" height="42" rx="11" fill="#6366f1" fill-opacity="0.14" stroke="#6366f1" stroke-opacity="0.42"/>
+    <g transform="translate(86, 27)" fill="none" stroke="#a5b4fc" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5" cy="7" r="2.2"/>
+      <circle cx="5" cy="17" r="2.2"/>
+      <circle cx="19" cy="12" r="2.5"/>
+      <path d="M7.2 8.2L16.5 11.4"/>
+      <path d="M7.2 15.8L16.5 12.6"/>
+    </g>
+    <text x="98" y="84" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15" font-weight="700" text-anchor="middle">German Synthesis</text>
+    <text x="98" y="106" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" text-anchor="middle">temp &lt;= 0.2</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <path d="M852 179 H874" fill="none" stroke="#10b981" stroke-width="1.8" marker-end="url(#arrEmerald)"/>
+
+  <!-- 5. Text & TTS (x=880..1076, w=196) -->
+  <g transform="translate(880, 114)">
+    <rect x="0" y="0" width="196" height="130" rx="14" fill="#0f1623" stroke="#10b981" stroke-opacity="0.48" stroke-width="1.3"/>
+    <rect x="77" y="18" width="42" height="42" rx="11" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.38"/>
+    <g transform="translate(86, 27)" fill="none" stroke="#34d399" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+      <path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>
+    </g>
+    <text x="98" y="84" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Text &amp; TTS</text>
+    <text x="98" y="106" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" text-anchor="middle">Speech Output</text>
+  </g>
+
+  <!-- ==================== BOTTOM ROW: REVERSE LANE ==================== -->
+  <!-- Left Architecture Pill: Local PWA Boundary (x=44..436, w=392) -->
+  <g transform="translate(44, 280)">
+    <rect x="0" y="0" width="392" height="72" rx="14" fill="#0f1623" fill-opacity="0.75" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+    <rect x="16" y="17" width="38" height="38" rx="10" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.32"/>
+    <g transform="translate(23, 24)" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V5l7-3z"/>
+      <path d="M9.5 11.5l2 2 3.5-3.5"/>
+    </g>
+    <text x="66" y="33" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700">Offline-First Edge PWA</text>
+    <text x="66" y="53" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Local WASM + models · Zero uploads</text>
+  </g>
+
+  <!-- Microphone (x=464..628, w=164) -->
+  <g transform="translate(464, 280)">
+    <rect x="0" y="0" width="164" height="72" rx="14" fill="#0f1623" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.2"/>
+    <rect x="14" y="17" width="38" height="38" rx="10" fill="#38bdf8" fill-opacity="0.12"/>
+    <g transform="translate(21, 24)" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="3" width="6" height="10" rx="3"/>
+      <path d="M5 10a7 7 0 0 0 14 0"/>
+      <line x1="12" y1="17" x2="12" y2="21"/>
+    </g>
+    <text x="64" y="33" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700">Microphone</text>
+    <text x="64" y="52" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Audio Input</text>
+  </g>
+
+  <!-- Arrow Mic -> STT -->
+  <path d="M628 316 H650" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrSky)"/>
+
+  <!-- Web Speech STT (x=656..852, w=196) -->
+  <g transform="translate(656, 280)">
+    <rect x="0" y="0" width="196" height="72" rx="14" fill="#0f1623" stroke="#3b82f6" stroke-opacity="0.42" stroke-width="1.2"/>
+    <rect x="14" y="17" width="38" height="38" rx="10" fill="#3b82f6" fill-opacity="0.12"/>
+    <g transform="translate(21, 24)" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round">
+      <line x1="4" y1="10" x2="4" y2="14"/>
+      <line x1="8" y1="6" x2="8" y2="18"/>
+      <line x1="12" y1="4" x2="12" y2="20"/>
+      <line x1="16" y1="7" x2="16" y2="17"/>
+      <line x1="20" y1="10" x2="20" y2="14"/>
+    </g>
+    <text x="64" y="33" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700">Web Speech STT</text>
+    <text x="64" y="52" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Live Transcript</text>
+  </g>
+
+  <!-- Arrow STT -> Two-Way Dialog -->
+  <path d="M852 316 H874" fill="none" stroke="#10b981" stroke-width="1.8" marker-end="url(#arrEmerald)"/>
+
+  <!-- Vertical Arrow Text & TTS -> Two-Way Dialog -->
+  <path d="M978 244 V274" fill="none" stroke="#10b981" stroke-width="1.8" marker-end="url(#arrEmerald)"/>
+
+  <!-- Two-Way Dialog (x=880..1076, w=196) -->
+  <g transform="translate(880, 280)">
+    <rect x="0" y="0" width="196" height="72" rx="14" fill="#0f1623" stroke="#10b981" stroke-opacity="0.48" stroke-width="1.3"/>
+    <rect x="14" y="17" width="38" height="38" rx="10" fill="#10b981" fill-opacity="0.14"/>
+    <g transform="translate(21, 24)" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8l-4 3V6z"/>
+      <path d="M19 11v4a2 2 0 0 1-2 2h-4"/>
+    </g>
+    <text x="64" y="33" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700">Two-Way Dialog</text>
+    <text x="64" y="52" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Deaf &lt;-&gt; Hearing</text>
+  </g>
+</svg>
