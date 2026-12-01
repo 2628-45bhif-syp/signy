@@ -1,42 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Signy — Real-time Austrian Sign Language (ÖGS) browser translator">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Signy — Real-time Austrian Sign Language (ÖGS) translation in the browser">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070b14"/>
-      <stop offset="55%" stop-color="#0b1220"/>
-      <stop offset="100%" stop-color="#0d1528"/>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="55%" stop-color="#0c1220"/>
+      <stop offset="100%" stop-color="#0f1623"/>
     </linearGradient>
-    <radialGradient id="glowSky" cx="18%" cy="15%" r="55%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+    <radialGradient id="auraCyan" cx="76%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowIndigo" cx="84%" cy="52%" r="50%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.22"/>
+    <radialGradient id="auraIndigo" cx="84%" cy="56%" r="38%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowEmerald" cx="42%" cy="95%" r="42%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    <radialGradient id="auraLeft" cx="18%" cy="45%" r="42%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="85%">
+    <linearGradient id="wordmarkGrad" x1="0%" y1="0%" x2="100%" y2="85%">
       <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="55%" stop-color="#93c5fd"/>
+      <stop offset="55%" stop-color="#bae6fd"/>
       <stop offset="100%" stop-color="#38bdf8"/>
     </linearGradient>
-    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#3b82f6"/>
-      <stop offset="100%" stop-color="#6366f1"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#f472b6"/>
     </linearGradient>
-    <linearGradient id="cardBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.4"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.4"/>
+    <linearGradient id="frameBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.35"/>
     </linearGradient>
-    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#94a3b8" fill-opacity="0.11"/>
+    <pattern id="heroDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94a3b8" fill-opacity="0.09"/>
     </pattern>
-    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+    <filter id="nodeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -45,19 +45,19 @@
   </defs>
 
   <!-- Canvas Backdrop -->
-  <rect x="2" y="2" width="1196" height="416" rx="22" fill="url(#bgGrad)"/>
-  <rect x="2" y="2" width="1196" height="416" rx="22" fill="url(#dotGrid)"/>
-  <rect x="2" y="2" width="1196" height="416" rx="22" fill="url(#glowSky)"/>
-  <rect x="2" y="2" width="1196" height="416" rx="22" fill="url(#glowIndigo)"/>
-  <rect x="2" y="2" width="1196" height="416" rx="22" fill="url(#glowEmerald)"/>
-  <rect x="2" y="2" width="1196" height="416" rx="22" fill="none" stroke="url(#cardBorder)" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1196" height="356" rx="20" fill="url(#heroBg)"/>
+  <rect x="2" y="2" width="1196" height="356" rx="20" fill="url(#heroDots)"/>
+  <rect x="2" y="2" width="1196" height="356" rx="20" fill="url(#auraLeft)"/>
+  <rect x="2" y="2" width="1196" height="356" rx="20" fill="url(#auraIndigo)"/>
+  <rect x="2" y="2" width="1196" height="356" rx="20" fill="url(#auraCyan)"/>
+  <rect x="2" y="2" width="1196" height="356" rx="20" fill="none" stroke="url(#frameBorder)" stroke-width="1.5"/>
 
-  <!-- Top Left Eyebrow & Brand Icon -->
-  <g transform="translate(52, 46)">
-    <rect x="0" y="0" width="46" height="46" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.4"/>
-    <rect x="2" y="2" width="42" height="42" rx="10" fill="url(#accentGrad)" fill-opacity="0.14"/>
-    <!-- Stylized geometric hand icon matching Lucide Hand -->
-    <g fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(11, 10)">
+  <!-- Left Typography Block -->
+  <g transform="translate(76, 114)">
+    <!-- Geometric Hand Mark -->
+    <rect x="0" y="0" width="58" height="58" rx="14" fill="#0f1623" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="3" y="3" width="52" height="52" rx="11" fill="#3b82f6" fill-opacity="0.12"/>
+    <g fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" transform="translate(17, 15)">
       <path d="M18 11V5a1.5 1.5 0 0 0-3 0v4"/>
       <path d="M15 9V3.5a1.5 1.5 0 0 0-3 0V9"/>
       <path d="M12 9V4.5a1.5 1.5 0 0 0-3 0V11"/>
@@ -65,185 +65,136 @@
       <path d="M6 13.5 3.8 11.3a1.5 1.5 0 0 0-2.1 2.1l4.3 5.2A7 7 0 0 0 12 22"/>
     </g>
 
-    <!-- Category Pill -->
-    <rect x="60" y="9" width="338" height="28" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1"/>
-    <circle cx="76" cy="23" r="4" fill="#38bdf8"/>
-    <text x="88" y="27.5" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.1">ÖGS · AUSTRIAN SIGN LANGUAGE PWA</text>
+    <!-- SIGNY Wordmark -->
+    <text x="76" y="53" fill="url(#wordmarkGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="66" font-weight="800" letter-spacing="4">SIGNY</text>
+
+    <!-- Accent Rule -->
+    <rect x="2" y="80" width="124" height="3" rx="1.5" fill="url(#accentBar)"/>
+
+    <!-- Single-Line Subtitle -->
+    <text x="2" y="118" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="18.5" font-weight="500" letter-spacing="0.1">Real-time Austrian Sign Language (ÖGS) translation in the browser.</text>
   </g>
 
-  <!-- Main Wordmark + Live Status Pill -->
-  <text x="50" y="168" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="74" font-weight="800" letter-spacing="-2.5">Signy</text>
+  <!-- Right Artwork: Stylized Face + Hand Landmark Constellation -->
+  <g transform="translate(920, 180)">
+    <!-- Dark-Glass Orbital Halo -->
+    <circle cx="0" cy="0" r="148" fill="#0f1623" fill-opacity="0.62" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="164" fill="none" stroke="#6366f1" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle cx="0" cy="0" r="114" fill="none" stroke="#3b82f6" stroke-opacity="0.12" stroke-width="1"/>
 
-  <g transform="translate(262, 126)">
-    <rect x="0" y="0" width="218" height="30" rx="15" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.38" stroke-width="1.2"/>
-    <circle cx="17" cy="15" r="4.5" fill="#10b981" filter="url(#softGlow)"/>
-    <text x="30" y="19.5" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.2">100% Browser · Zero Uploads</text>
-  </g>
-
-  <!-- Crisp Value Prop -->
-  <text x="52" y="216" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.3">
-    Hands carry vocabulary. Face carries grammar.
-  </text>
-  <text x="52" y="248" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="16" font-weight="400">
-    Real-time MediaPipe tracking across 3 Web Workers — offline-first, DSGVO-safe by design.
-  </text>
-  <text x="52" y="272" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">
-    Typing ~35 WPM  vs  Signing 120–150 WPM  ·  478 face + 52 blendshapes + 42 hand + 33 pose pts
-  </text>
-
-  <!-- 4 Bottom Telemetry Pills -->
-  <g transform="translate(52, 310)">
-    <!-- Pill 1 (w=156, x=0) -->
-    <rect x="0" y="0" width="156" height="62" rx="12" fill="#0f172a" fill-opacity="0.82" stroke="#10b981" stroke-opacity="0.32" stroke-width="1"/>
-    <circle cx="15" cy="21" r="4" fill="#10b981"/>
-    <text x="26" y="25" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13.5" font-weight="700">Offline PWA</text>
-    <text x="15" y="45" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Local WASM + tasks</text>
-
-    <!-- Pill 2 (w=174, x=166) -->
-    <rect x="166" y="0" width="174" height="62" rx="12" fill="#0f172a" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1"/>
-    <circle cx="181" cy="21" r="4" fill="#38bdf8"/>
-    <text x="192" y="25" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13.5" font-weight="700">3 Web Workers</text>
-    <text x="181" y="45" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Hand · Face+52 · Pose</text>
-
-    <!-- Pill 3 (w=186, x=350) -->
-    <rect x="350" y="0" width="186" height="62" rx="12" fill="#0f172a" fill-opacity="0.82" stroke="#818cf8" stroke-opacity="0.35" stroke-width="1"/>
-    <circle cx="365" cy="21" r="4" fill="#818cf8"/>
-    <text x="376" y="25" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13.5" font-weight="700">0.09 ms UI Block</text>
-    <text x="365" y="45" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">46.3 ms · 21.6 FPS</text>
-
-    <!-- Pill 4 (w=158, x=546) -->
-    <rect x="546" y="0" width="158" height="62" rx="12" fill="#0f172a" fill-opacity="0.82" stroke="#fb923c" stroke-opacity="0.35" stroke-width="1"/>
-    <circle cx="561" cy="21" r="4" fill="#fb923c"/>
-    <text x="572" y="25" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13.5" font-weight="700">33 ÖGS Signs</text>
-    <text x="561" y="45" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">CC BY-SA 4.0 videos</text>
-  </g>
-
-  <!-- Right Side: Live Multimodal Constellation Card -->
-  <g transform="translate(776, 36)">
-    <rect x="0" y="0" width="374" height="348" rx="18" fill="#090e1a" fill-opacity="0.92" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="1.3"/>
-    <!-- Subtle inner viewport frame -->
-    <rect x="14" y="14" width="346" height="270" rx="12" fill="#0f172a" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
-
-    <!-- Corner brackets -->
-    <path d="M26 40 V26 H40" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
-    <path d="M334 26 H348 V40" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
-    <path d="M26 258 V272 H40" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
-    <path d="M334 272 H348 V258" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
-
-    <!-- Top Viewport Badges -->
-    <rect x="26" y="24" width="112" height="22" rx="6" fill="#090d16" stroke="#38bdf8" stroke-opacity="0.4"/>
-    <circle cx="38" cy="35" r="3" fill="#38bdf8"/>
-    <text x="47" y="39" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">3 WORKERS</text>
-
-    <rect x="256" y="24" width="92" height="22" rx="6" fill="#090d16" stroke="#ffffff" stroke-opacity="0.14"/>
-    <text x="266" y="39" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">640×480</text>
-
-    <!-- Pose Constellation (#a3e635 Electric Lime) -->
-    <g stroke="#a3e635" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
-      <!-- Shoulders & torso -->
-      <path d="M138 156 L236 156 L222 254 L152 254 Z"/>
-      <!-- Right arm (viewer left) -->
-      <path d="M138 156 L108 216 L90 156"/>
-      <!-- Left arm (viewer right) -->
-      <path d="M236 156 L266 216 L284 156"/>
-    </g>
-    <g fill="#a3e635">
-      <circle cx="138" cy="156" r="4"/>
-      <circle cx="236" cy="156" r="4"/>
-      <circle cx="108" cy="216" r="3.5"/>
-      <circle cx="266" cy="216" r="3.5"/>
-      <circle cx="90" cy="156" r="3.5"/>
-      <circle cx="284" cy="156" r="3.5"/>
-      <circle cx="152" cy="254" r="3.5"/>
-      <circle cx="222" cy="254" r="3.5"/>
+    <!-- Subtle Cardinal Telemetry Ticks -->
+    <g stroke="#38bdf8" stroke-opacity="0.34" stroke-width="1.4" stroke-linecap="round">
+      <line x1="0" y1="-156" x2="0" y2="-142"/>
+      <line x1="0" y1="142" x2="0" y2="156"/>
+      <line x1="-156" y1="0" x2="-142" y2="0"/>
+      <line x1="142" y1="0" x2="156" y2="0"/>
     </g>
 
-    <!-- Face Mesh + 52 Blendshapes (#38bdf8 Sky Cyan) -->
-    <g transform="translate(187, 94)" filter="url(#softGlow)">
-      <!-- Face oval -->
-      <path d="M0 -36 C21 -36 32 -20 30 2 C28 22 14 38 0 40 C-14 38 -28 22 -30 2 C-32 -20 -21 -36 0 -36 Z" fill="#38bdf8" fill-opacity="0.06" stroke="#38bdf8" stroke-width="1.6"/>
-      <!-- Eyebrows (raised question arc) -->
-      <path d="M-20 -13 Q-12 -20 -5 -14" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
-      <path d="M5 -14 Q12 -20 20 -13" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    <!-- Multimodal Signal Bridge Curves (Hands <-> Face Grammar) -->
+    <g fill="none" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.50">
+      <path d="M-92 -28 Q-66 -66 -36 -54" stroke="#fb923c"/>
+      <path d="M92 -28 Q66 -66 36 -54" stroke="#f472b6"/>
+    </g>
+
+    <!-- Subtle Upper-Body / Shoulder Frame (#10b981) -->
+    <g fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.56">
+      <path d="M0 4 L0 36"/>
+      <path d="M-62 42 Q0 32 62 42"/>
+      <path d="M-62 42 L-88 86 L-114 54"/>
+      <path d="M62 42 L88 86 L114 54"/>
+    </g>
+    <g fill="#10b981" opacity="0.82">
+      <circle cx="-62" cy="42" r="3.2"/>
+      <circle cx="0" cy="36" r="2.8"/>
+      <circle cx="62" cy="42" r="3.2"/>
+      <circle cx="-88" cy="86" r="3"/>
+      <circle cx="88" cy="86" r="3"/>
+    </g>
+
+    <!-- Stylized Face Landmark Constellation (#38bdf8 / #6366f1) -->
+    <g transform="translate(0, -48)" filter="url(#nodeGlow)">
+      <!-- Geodesic Internal Triangulation -->
+      <g stroke="#6366f1" stroke-width="0.95" stroke-opacity="0.44" fill="none">
+        <path d="M0 -52 L-28 -38 L-16 -14 L0 -22 L16 -14 L28 -38 Z"/>
+        <path d="M-38 -10 L-28 -38 M38 -10 L28 -38"/>
+        <path d="M-38 -10 L-16 -14 L-18 -2 L-38 -10"/>
+        <path d="M38 -10 L16 -14 L18 -2 L38 -10"/>
+        <path d="M-18 -2 L0 10 L18 -2"/>
+        <path d="M-38 -10 L-32 18 L-14 26 L0 10 L14 26 L32 18 L38 -10"/>
+        <path d="M-32 18 L-18 40 L0 52 L18 40 L32 18"/>
+        <path d="M-14 26 L0 36 L14 26 M0 36 L0 52"/>
+        <path d="M0 -52 L0 -22 L0 10"/>
+      </g>
+
+      <!-- Face Outer Contour -->
+      <path d="M0 -52 L28 -38 L38 -10 L32 18 L18 40 L0 52 L-18 40 L-32 18 L-38 -10 L-28 -38 Z"
+            fill="#38bdf8" fill-opacity="0.06" stroke="#38bdf8" stroke-width="1.6" stroke-linejoin="round"/>
+
+      <!-- Raised Expressive Brows -->
+      <path d="M-26 -19 Q-17 -26 -8 -19" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+      <path d="M8 -19 Q17 -26 26 -19" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+
       <!-- Eyes -->
-      <ellipse cx="-12" cy="-5" rx="6" ry="3.2" fill="none" stroke="#7dd3fc" stroke-width="1.3"/>
-      <ellipse cx="12" cy="-5" rx="6" ry="3.2" fill="none" stroke="#7dd3fc" stroke-width="1.3"/>
-      <!-- Nose bridge & tip -->
-      <path d="M0 -8 L0 8 M-5 10 Q0 13 5 10" fill="none" stroke="#38bdf8" stroke-width="1.3"/>
-      <!-- Mouth contour -->
-      <path d="M-11 21 Q0 27 11 21 Q0 23 -11 21 Z" fill="none" stroke="#38bdf8" stroke-width="1.4"/>
-      <!-- Key face landmark dots -->
+      <path d="M-24 -7 L-17 -11 L-10 -7 L-17 -3 Z" fill="none" stroke="#7dd3fc" stroke-width="1.35"/>
+      <path d="M10 -7 L17 -11 L24 -7 L17 -3 Z" fill="none" stroke="#7dd3fc" stroke-width="1.35"/>
+
+      <!-- Nose & Lips -->
+      <path d="M0 -14 L0 8 L-6 12 M0 8 L6 12" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M-14 26 L-5 24 L0 26 L5 24 L14 26 L0 33 Z" fill="none" stroke="#7dd3fc" stroke-width="1.35" stroke-linejoin="round"/>
+
+      <!-- Key Face Landmark Nodes -->
       <g fill="#7dd3fc">
-        <circle cx="0" cy="8" r="2.6"/>
-        <circle cx="-12" cy="-16" r="2"/>
-        <circle cx="12" cy="-16" r="2"/>
-        <circle cx="-11" cy="21" r="2"/>
-        <circle cx="11" cy="21" r="2"/>
+        <circle cx="0" cy="-52" r="2.4"/>
+        <circle cx="-28" cy="-38" r="2.2"/><circle cx="28" cy="-38" r="2.2"/>
+        <circle cx="-38" cy="-10" r="2.3"/><circle cx="38" cy="-10" r="2.3"/>
+        <circle cx="-32" cy="18" r="2.1"/><circle cx="32" cy="18" r="2.1"/>
+        <circle cx="-18" cy="40" r="2.1"/><circle cx="18" cy="40" r="2.1"/>
+        <circle cx="0" cy="52" r="2.6" fill="#38bdf8"/>
+        <circle cx="-17" cy="-22" r="2.2" fill="#38bdf8"/><circle cx="17" cy="-22" r="2.2" fill="#38bdf8"/>
+        <circle cx="-17" cy="-7" r="2"/><circle cx="17" cy="-7" r="2"/>
+        <circle cx="0" cy="8" r="2.5" fill="#38bdf8"/>
+        <circle cx="-14" cy="26" r="2"/><circle cx="14" cy="26" r="2"/>
       </g>
     </g>
 
-    <!-- Right Hand Wireframe (viewer left, #fb923c Orange, 21-pt hand) -->
-    <g transform="translate(90, 156)" filter="url(#softGlow)">
-      <g stroke="#fb923c" stroke-width="2.1" stroke-linecap="round" fill="none">
-        <!-- Palm base -->
-        <path d="M0 0 L13 -14 L12 -32"/>
-        <path d="M0 0 L6 -20 L6 -44"/>
-        <path d="M0 0 L0 -22 L-1 -48"/>
-        <path d="M0 0 L-7 -20 L-10 -43"/>
-        <path d="M0 0 L-14 -14 L-19 -33"/>
-        <path d="M13 -14 L6 -20 L0 -22 L-7 -20 L-14 -14"/>
+    <!-- Left-Side 21-Point Hand Constellation (#fb923c Orange) -->
+    <g transform="translate(-114, 54) rotate(8)" filter="url(#nodeGlow)">
+      <g stroke="#fb923c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M0 0 L14 -12 M0 0 L12 -34 L2 -38 L-8 -35 L-18 -28 Z" stroke-opacity="0.65"/>
+        <path d="M0 0 L14 -12 L24 -25 L31 -37 L37 -48"/>
+        <path d="M0 0 L12 -34 L15 -56 L16 -73 L16 -88"/>
+        <path d="M0 0 L2 -38 L2 -62 L1 -81 L0 -97"/>
+        <path d="M0 0 L-8 -35 L-11 -56 L-14 -73 L-16 -86"/>
+        <path d="M0 0 L-18 -28 L-24 -45 L-28 -58 L-32 -70"/>
       </g>
       <g fill="#fdba74">
-        <circle cx="0" cy="0" r="3.5" fill="#fb923c"/>
-        <circle cx="13" cy="-14" r="2.2"/><circle cx="12" cy="-32" r="2.4"/>
-        <circle cx="6" cy="-20" r="2.2"/><circle cx="6" cy="-44" r="2.4"/>
-        <circle cx="0" cy="-22" r="2.2"/><circle cx="-1" cy="-48" r="2.4"/>
-        <circle cx="-7" cy="-20" r="2.2"/><circle cx="-10" cy="-43" r="2.4"/>
-        <circle cx="-14" cy="-14" r="2.2"/><circle cx="-19" cy="-33" r="2.4"/>
+        <circle cx="0" cy="0" r="3.4" fill="#fb923c"/>
+        <circle cx="14" cy="-12" r="2"/><circle cx="24" cy="-25" r="2"/><circle cx="31" cy="-37" r="2"/><circle cx="37" cy="-48" r="2.4" fill="#fb923c"/>
+        <circle cx="12" cy="-34" r="2"/><circle cx="15" cy="-56" r="2"/><circle cx="16" cy="-73" r="2"/><circle cx="16" cy="-88" r="2.4" fill="#fb923c"/>
+        <circle cx="2" cy="-38" r="2"/><circle cx="2" cy="-62" r="2"/><circle cx="1" cy="-81" r="2"/><circle cx="0" cy="-97" r="2.4" fill="#fb923c"/>
+        <circle cx="-8" cy="-35" r="2"/><circle cx="-11" cy="-56" r="2"/><circle cx="-14" cy="-73" r="2"/><circle cx="-16" cy="-86" r="2.4" fill="#fb923c"/>
+        <circle cx="-18" cy="-28" r="2"/><circle cx="-24" cy="-45" r="2"/><circle cx="-28" cy="-58" r="2"/><circle cx="-32" cy="-70" r="2.4" fill="#fb923c"/>
       </g>
     </g>
 
-    <!-- Left Hand Wireframe (viewer right, #f472b6 Pink, 21-pt hand) -->
-    <g transform="translate(284, 156)" filter="url(#softGlow)">
-      <g stroke="#f472b6" stroke-width="2.1" stroke-linecap="round" fill="none">
-        <path d="M0 0 L-13 -14 L-12 -32"/>
-        <path d="M0 0 L-6 -20 L-6 -44"/>
-        <path d="M0 0 L0 -22 L1 -48"/>
-        <path d="M0 0 L7 -20 L10 -43"/>
-        <path d="M0 0 L14 -14 L19 -33"/>
-        <path d="M-13 -14 L-6 -20 L0 -22 L7 -20 L14 -14"/>
+    <!-- Right-Side 21-Point Hand Constellation (#f472b6 Pink) -->
+    <g transform="translate(114, 54) rotate(-8)" filter="url(#nodeGlow)">
+      <g stroke="#f472b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M0 0 L-14 -12 M0 0 L-12 -34 L-2 -38 L8 -35 L18 -28 Z" stroke-opacity="0.65"/>
+        <path d="M0 0 L-14 -12 L-24 -25 L-31 -37 L-37 -48"/>
+        <path d="M0 0 L-12 -34 L-15 -56 L-16 -73 L-16 -88"/>
+        <path d="M0 0 L-2 -38 L-2 -62 L-1 -81 L0 -97"/>
+        <path d="M0 0 L8 -35 L11 -56 L14 -73 L16 -86"/>
+        <path d="M0 0 L18 -28 L24 -45 L28 -58 L32 -70"/>
       </g>
       <g fill="#f9a8d4">
-        <circle cx="0" cy="0" r="3.5" fill="#f472b6"/>
-        <circle cx="-13" cy="-14" r="2.2"/><circle cx="-12" cy="-32" r="2.4"/>
-        <circle cx="-6" cy="-20" r="2.2"/><circle cx="-6" cy="-44" r="2.4"/>
-        <circle cx="0" cy="-22" r="2.2"/><circle cx="1" cy="-48" r="2.4"/>
-        <circle cx="7" cy="-20" r="2.2"/><circle cx="10" cy="-43" r="2.4"/>
-        <circle cx="14" cy="-14" r="2.2"/><circle cx="19" cy="-33" r="2.4"/>
+        <circle cx="0" cy="0" r="3.4" fill="#f472b6"/>
+        <circle cx="-14" cy="-12" r="2"/><circle cx="-24" cy="-25" r="2"/><circle cx="-31" cy="-37" r="2"/><circle cx="-37" cy="-48" r="2.4" fill="#f472b6"/>
+        <circle cx="-12" cy="-34" r="2"/><circle cx="-15" cy="-56" r="2"/><circle cx="-16" cy="-73" r="2"/><circle cx="-16" cy="-88" r="2.4" fill="#f472b6"/>
+        <circle cx="-2" cy="-38" r="2"/><circle cx="-2" cy="-62" r="2"/><circle cx="-1" cy="-81" r="2"/><circle cx="0" cy="-97" r="2.4" fill="#f472b6"/>
+        <circle cx="8" cy="-35" r="2"/><circle cx="11" cy="-56" r="2"/><circle cx="14" cy="-73" r="2"/><circle cx="16" cy="-86" r="2.4" fill="#f472b6"/>
+        <circle cx="18" cy="-28" r="2"/><circle cx="24" cy="-45" r="2"/><circle cx="28" cy="-58" r="2"/><circle cx="32" cy="-70" r="2.4" fill="#f472b6"/>
       </g>
-    </g>
-
-    <!-- Color Legend Tags Inside Viewport Bottom -->
-    <g transform="translate(26, 256)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">
-      <circle cx="4" cy="4" r="3.2" fill="#38bdf8"/><text x="12" y="7.5" fill="#7dd3fc">Face+52</text>
-      <circle cx="76" cy="4" r="3.2" fill="#a3e635"/><text x="84" y="7.5" fill="#bef264">Pose</text>
-      <circle cx="128" cy="4" r="3.2" fill="#f472b6"/><text x="136" y="7.5" fill="#f9a8d4">Left Hand</text>
-      <circle cx="212" cy="4" r="3.2" fill="#fb923c"/><text x="220" y="7.5" fill="#fdba74">Right Hand</text>
-    </g>
-
-    <!-- Bottom Live Coordinate Strip -->
-    <g transform="translate(14, 294)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
-      <rect x="0" y="0" width="110" height="40" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.25"/>
-      <text x="10" y="15" fill="#60a5fa" font-size="9.5" font-weight="700" letter-spacing="0.8">HEAD</text>
-      <text x="10" y="31" fill="#f8fafc" font-size="11.5" font-weight="600">0.498  0.667</text>
-
-      <rect x="118" y="0" width="110" height="40" rx="8" fill="#0f172a" stroke="#f472b6" stroke-opacity="0.28"/>
-      <text x="128" y="15" fill="#f472b6" font-size="9.5" font-weight="700" letter-spacing="0.8">LEFT HAND</text>
-      <text x="128" y="31" fill="#f8fafc" font-size="11.5" font-weight="600">0.672  0.650</text>
-
-      <rect x="236" y="0" width="110" height="40" rx="8" fill="#0f172a" stroke="#fb923c" stroke-opacity="0.28"/>
-      <text x="246" y="15" fill="#fb923c" font-size="9.5" font-weight="700" letter-spacing="0.8">RIGHT HAND</text>
-      <text x="246" y="31" fill="#f8fafc" font-size="11.5" font-weight="600">0.317  0.653</text>
     </g>
   </g>
 </svg>
