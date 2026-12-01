@@ -113,4 +113,4 @@ npm run dev
 
 ÖGS reference videos listed in [`frontend/public/signs/signs.json`](frontend/public/signs/signs.json) are sourced from **equalizent ST GmbH / Ausstellung Hands Up** via [Kulturpool](https://kulturpool.at/) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-SYP4 diploma project at **HTL Leonding**.
+SYP4 project at **HTL Leonding**.
