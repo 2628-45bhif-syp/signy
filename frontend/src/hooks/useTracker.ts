@@ -32,7 +32,6 @@ export function useTracker(
   const [error, setError] = useState<string | null>(null);
   const [lastFrame, setLastFrame] = useState<TrackingFrame | null>(null);
   const drawSkeletonRef = useRef<boolean>(drawSkeleton);
-  drawSkeletonRef.current = drawSkeleton;
 
   const listenersRef = useRef<Set<FrameListener>>(new Set());
 
@@ -51,6 +50,7 @@ export function useTracker(
   }, []);
 
   useEffect(() => {
+    drawSkeletonRef.current = drawSkeleton;
     if (!drawSkeleton && canvasRef.current) {
       drawFrame(canvasRef.current, null);
     }
@@ -59,9 +59,6 @@ export function useTracker(
   useEffect(() => {
     let cancelled = false;
     let created: Tracker | null = null;
-
-    setIsLoading(true);
-    setError(null);
 
     createTracker().then(
       (t) => {
