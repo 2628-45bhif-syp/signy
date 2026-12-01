@@ -1,6 +1,7 @@
 <div align="center">
   <img src="docs/assets/hero-banner.svg" alt="Signy — Real-time Austrian Sign Language (ÖGS) translation in the browser" width="100%" />
   <p>
+    <a href="https://2628-45bhif-syp.github.io/signy/"><strong>Launch Live App</strong></a> ·
     <a href="#why-signy">Why Signy</a> ·
     <a href="#architecture">Architecture</a> ·
     <a href="#frame-budget">Frame Budget</a> ·
@@ -51,6 +52,9 @@ Signy targets **~26 ms per frame** inside a **33 ms (30 FPS)** ceiling across ca
 ---
 
 ## Live App
+
+> **Try Signy live in your browser (HTTPS):** **[https://2628-45bhif-syp.github.io/signy/](https://2628-45bhif-syp.github.io/signy/)**  
+> Auto-deployed from verified `main` releases via GitHub Pages for real desktop and mobile WebRTC camera testing.
 
 <div align="center">
   <img src="docs/assets/demo-tracking.gif" alt="Signy live 3-worker MediaPipe tracking overlay" width="520" />
