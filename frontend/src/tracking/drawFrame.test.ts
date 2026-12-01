@@ -2,62 +2,99 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { drawFrame } from './drawFrame';
 import type { TrackingFrame } from './types';
 
-const mockDrawConnectors = vi.fn();
-const mockDrawLandmarks = vi.fn();
-
 vi.mock('@mediapipe/tasks-vision', () => {
   return {
-    DrawingUtils: class {
-      drawConnectors = mockDrawConnectors;
-      drawLandmarks = mockDrawLandmarks;
-    },
     HolisticLandmarker: {
       FACE_LANDMARKS_CONTOURS: [{ start: 0, end: 1 }],
-      POSE_CONNECTIONS: [{ start: 1, end: 2 }],
-      HAND_CONNECTIONS: [{ start: 2, end: 3 }],
+      POSE_CONNECTIONS: [{ start: 0, end: 1 }],
+      HAND_CONNECTIONS: [{ start: 0, end: 1 }],
     },
   };
 });
 
 describe('drawFrame', () => {
   let canvas: HTMLCanvasElement;
-  let mockClearRect: ReturnType<typeof vi.fn>;
+  let mockCtx: {
+    clearRect: ReturnType<typeof vi.fn>;
+    beginPath: ReturnType<typeof vi.fn>;
+    moveTo: ReturnType<typeof vi.fn>;
+    lineTo: ReturnType<typeof vi.fn>;
+    stroke: ReturnType<typeof vi.fn>;
+    arc: ReturnType<typeof vi.fn>;
+    fill: ReturnType<typeof vi.fn>;
+    strokeStyle: string;
+    fillStyle: string;
+    lineWidth: number;
+  };
+  let mockGetContext: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     vi.clearAllMocks();
-    mockClearRect = vi.fn();
+    mockCtx = {
+      clearRect: vi.fn(),
+      beginPath: vi.fn(),
+      moveTo: vi.fn(),
+      lineTo: vi.fn(),
+      stroke: vi.fn(),
+      arc: vi.fn(),
+      fill: vi.fn(),
+      strokeStyle: '',
+      fillStyle: '',
+      lineWidth: 1,
+    };
+    mockGetContext = vi.fn().mockReturnValue(mockCtx);
     canvas = {
       width: 640,
       height: 480,
-      getContext: vi.fn().mockReturnValue({
-        clearRect: mockClearRect,
-      }),
+      getContext: mockGetContext,
     } as unknown as HTMLCanvasElement;
   });
 
-  it('clears canvas when frame is null', () => {
+  it('clears canvas and skips drawing when frame is null', () => {
     drawFrame(canvas, null);
-    expect(mockClearRect).toHaveBeenCalledWith(0, 0, 640, 480);
-    expect(mockDrawConnectors).not.toHaveBeenCalled();
-    expect(mockDrawLandmarks).not.toHaveBeenCalled();
+    expect(mockGetContext).toHaveBeenCalledWith('2d', { desynchronized: true });
+    expect(mockCtx.clearRect).toHaveBeenCalledWith(0, 0, 640, 480);
+    expect(mockCtx.stroke).not.toHaveBeenCalled();
+    expect(mockCtx.fill).not.toHaveBeenCalled();
   });
 
-  it('renders face, pose, and hand landmarks onto canvas', () => {
+  it('batches face, pose, and hand landmarks into single stroke/fill calls per style and caches context', () => {
+    const pt = (x: number, y: number) => ({ x, y, z: 0, visibility: 1 });
     const frame: TrackingFrame = {
       timestampMs: 1234,
-      face: [{ x: 0.5, y: 0.5, z: 0, visibility: 1 }],
+      face: [pt(0.5, 0.5), pt(0.55, 0.52)],
       blendshapes: [],
-      pose: [{ x: 0.4, y: 0.4, z: 0, visibility: 1 }],
-      leftHand: [{ x: 0.2, y: 0.2, z: 0, visibility: 1 }],
-      rightHand: [{ x: 0.8, y: 0.8, z: 0, visibility: 1 }],
+      pose: [pt(0.4, 0.4), pt(0.45, 0.5)],
+      leftHand: [pt(0.2, 0.2), pt(0.25, 0.25)],
+      rightHand: [pt(0.8, 0.8), pt(0.85, 0.85)],
     };
 
     drawFrame(canvas, frame);
+    drawFrame(canvas, frame);
 
-    expect(mockClearRect).toHaveBeenCalledWith(0, 0, 640, 480);
-    // Face contours, pose connectors, left hand connectors, right hand connectors = 4 calls
-    expect(mockDrawConnectors).toHaveBeenCalledTimes(4);
-    // Pose landmarks, left hand landmarks, right hand landmarks = 3 calls
-    expect(mockDrawLandmarks).toHaveBeenCalledTimes(3);
+    // Context is acquired once and reused via WeakMap cache
+    expect(mockGetContext).toHaveBeenCalledTimes(1);
+    expect(mockCtx.clearRect).toHaveBeenCalledTimes(2);
+
+    // Per frame: 4 batched connector strokes (face, pose, leftHand, rightHand)
+    expect(mockCtx.stroke).toHaveBeenCalledTimes(8);
+    // Per frame: 3 batched landmark fills (pose, leftHand, rightHand)
+    expect(mockCtx.fill).toHaveBeenCalledTimes(6);
+  });
+
+  it('skips drawing empty modalities', () => {
+    const frame: TrackingFrame = {
+      timestampMs: 100,
+      face: [],
+      blendshapes: [],
+      pose: [],
+      leftHand: [],
+      rightHand: [],
+    };
+
+    drawFrame(canvas, frame);
+    expect(mockCtx.clearRect).toHaveBeenCalledWith(0, 0, 640, 480);
+    expect(mockCtx.stroke).not.toHaveBeenCalled();
+    expect(mockCtx.fill).not.toHaveBeenCalled();
   });
 });
