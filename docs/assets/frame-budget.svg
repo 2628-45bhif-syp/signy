@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 336" width="1120" height="336" role="img" aria-label="Signy 33 ms real-time frame budget at 30 FPS showing ~26 ms pipeline target and ~7 ms headroom">
+  <defs>
+    <linearGradient id="fbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#0f1623"/>
+    </linearGradient>
+    <pattern id="headroomHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#10b981" stroke-width="2" stroke-opacity="0.22"/>
+    </pattern>
+    <clipPath id="barClip">
+      <rect x="65" y="136" width="990" height="48" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <!-- Canvas Backdrop -->
+  <rect x="2" y="2" width="1116" height="332" rx="20" fill="url(#fbBg)" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g transform="translate(65, 36)">
+    <text x="0" y="16" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6">REAL-TIME BUDGET · 30 FPS</text>
+    <text x="0" y="45" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.4">33 ms Frame Budget</text>
+  </g>
+
+  <!-- Top-Right Summary Pills -->
+  <g transform="translate(751, 42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <rect x="0" y="0" width="144" height="34" rx="17" fill="#0f1623" stroke="#38bdf8" stroke-opacity="0.40" stroke-width="1.2"/>
+    <circle cx="18" cy="17" r="4" fill="#38bdf8"/>
+    <text x="30" y="21.5" fill="#bae6fd" font-size="12" font-weight="700">~26 ms target</text>
+
+    <rect x="156" y="0" width="148" height="34" rx="17" fill="#10b981" fill-opacity="0.10" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="174" cy="17" r="4" fill="#10b981"/>
+    <text x="186" y="21.5" fill="#6ee7b7" font-size="12" font-weight="700">33 ms ceiling</text>
+  </g>
+
+  <!-- Scale Annotations Above Bar (Scale: 30 px per ms, x0 = 65) -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">
+    <text x="65" y="122" fill="#64748b" font-weight="600">0 ms</text>
+
+    <!-- Filtering ~1 ms callout leader above 30px sliver (center x = 530) -->
+    <line x1="530" y1="124" x2="530" y2="136" stroke="#f472b6" stroke-width="1.4"/>
+    <text x="530" y="118" fill="#f472b6" font-weight="700" text-anchor="middle">~1 ms</text>
+
+    <!-- 26 ms Target Marker (x = 65 + 26*30 = 845) -->
+    <line x1="845" y1="125" x2="845" y2="192" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="845" y="118" fill="#38bdf8" font-weight="700" text-anchor="middle">~26 ms target</text>
+
+    <!-- 33 ms Ceiling Marker (x = 65 + 33*30 = 1055) -->
+    <line x1="1055" y1="125" x2="1055" y2="192" stroke="#10b981" stroke-width="1.8"/>
+    <text x="1055" y="118" fill="#34d399" font-weight="700" text-anchor="end">33 ms (30 FPS)</text>
+  </g>
+
+  <!-- Stacked Horizontal Budget Bar (width = 990 px, scale = 30 px/ms) -->
+  <g clip-path="url(#barClip)">
+    <!-- Capture ~2 ms (60 px: 65..125) -->
+    <rect x="65" y="136" width="60" height="48" fill="#38bdf8"/>
+    <!-- MediaPipe Tracking ~13 ms (390 px: 125..515) -->
+    <rect x="125" y="136" width="390" height="48" fill="#3b82f6"/>
+    <!-- Filtering ~1 ms (30 px: 515..545) -->
+    <rect x="515" y="136" width="30" height="48" fill="#f472b6"/>
+    <!-- Inference ~4 ms (120 px: 545..665) -->
+    <rect x="545" y="136" width="120" height="48" fill="#6366f1"/>
+    <!-- UI & Render ~6 ms (180 px: 665..845) -->
+    <rect x="665" y="136" width="180" height="48" fill="#fb923c"/>
+    <!-- Headroom ~7 ms (210 px: 845..1055) -->
+    <rect x="845" y="136" width="210" height="48" fill="#10b981" fill-opacity="0.16"/>
+    <rect x="845" y="136" width="210" height="48" fill="url(#headroomHatch)"/>
+
+    <!-- Clean 2px Divider Hairlines -->
+    <g stroke="#090d16" stroke-width="2">
+      <line x1="125" y1="136" x2="125" y2="184"/>
+      <line x1="515" y1="136" x2="515" y2="184"/>
+      <line x1="545" y1="136" x2="545" y2="184"/>
+      <line x1="665" y1="136" x2="665" y2="184"/>
+      <line x1="845" y1="136" x2="845" y2="184"/>
+    </g>
+  </g>
+
+  <!-- Outer Crisp Frame Around Bar -->
+  <rect x="65" y="136" width="990" height="48" rx="10" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.2"/>
+
+  <!-- In-Bar Labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="95" y="164.5" fill="#090d16" font-size="11.5">~2 ms</text>
+    <text x="320" y="164.5" fill="#f8fafc">~13 ms</text>
+    <text x="605" y="164.5" fill="#f8fafc">~4 ms</text>
+    <text x="755" y="164.5" fill="#090d16">~6 ms</text>
+    <text x="950" y="164.5" fill="#6ee7b7">~7 ms headroom</text>
+  </g>
+
+  <!-- Clean 3x2 Legend Grid -->
+  <g transform="translate(65, 212)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif">
+    <!-- Row 1 -->
+    <rect x="0" y="0" width="314" height="40" rx="10" fill="#0f1623" stroke="#ffffff" stroke-opacity="0.08"/>
+    <rect x="14" y="13" width="14" height="14" rx="4" fill="#38bdf8"/>
+    <text x="38" y="24.5" fill="#e2e8f0" font-size="13.5" font-weight="600">Capture</text>
+    <text x="298" y="25" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="end">~2 ms</text>
+
+    <rect x="338" y="0" width="314" height="40" rx="10" fill="#0f1623" stroke="#ffffff" stroke-opacity="0.08"/>
+    <rect x="352" y="13" width="14" height="14" rx="4" fill="#3b82f6"/>
+    <text x="376" y="24.5" fill="#e2e8f0" font-size="13.5" font-weight="600">MediaPipe Tracking</text>
+    <text x="636" y="25" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="end">~13 ms</text>
+
+    <rect x="676" y="0" width="314" height="40" rx="10" fill="#0f1623" stroke="#ffffff" stroke-opacity="0.08"/>
+    <rect x="690" y="13" width="14" height="14" rx="4" fill="#f472b6"/>
+    <text x="714" y="24.5" fill="#e2e8f0" font-size="13.5" font-weight="600">Filtering</text>
+    <text x="974" y="25" fill="#f472b6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="end">~1 ms</text>
+
+    <!-- Row 2 -->
+    <rect x="0" y="52" width="314" height="40" rx="10" fill="#0f1623" stroke="#ffffff" stroke-opacity="0.08"/>
+    <rect x="14" y="65" width="14" height="14" rx="4" fill="#6366f1"/>
+    <text x="38" y="76.5" fill="#e2e8f0" font-size="13.5" font-weight="600">Inference</text>
+    <text x="298" y="77" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="end">~4 ms</text>
+
+    <rect x="338" y="52" width="314" height="40" rx="10" fill="#0f1623" stroke="#ffffff" stroke-opacity="0.08"/>
+    <rect x="352" y="65" width="14" height="14" rx="4" fill="#fb923c"/>
+    <text x="376" y="76.5" fill="#e2e8f0" font-size="13.5" font-weight="600">UI &amp; Render</text>
+    <text x="636" y="77" fill="#fb923c" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="end">~6 ms</text>
+
+    <rect x="676" y="52" width="314" height="40" rx="10" fill="#0f1623" stroke="#10b981" stroke-opacity="0.28"/>
+    <rect x="690" y="65" width="14" height="14" rx="4" fill="#10b981" fill-opacity="0.35" stroke="#10b981" stroke-width="1.2"/>
+    <text x="714" y="76.5" fill="#e2e8f0" font-size="13.5" font-weight="600">Headroom</text>
+    <text x="974" y="77" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="end">~7 ms</text>
+  </g>
+</svg>
