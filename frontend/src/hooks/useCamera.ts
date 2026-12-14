@@ -27,6 +27,7 @@ export function useCamera(
   useEffect(() => {
     let cancelled = false;
     let activeStream: MediaStream | null = null;
+    const videoElement = videoRef.current;
 
     async function startCamera() {
       setIsLoading(true);
@@ -70,8 +71,8 @@ export function useCamera(
       if (activeStream) {
         activeStream.getTracks().forEach((track) => track.stop());
       }
-      if (videoRef.current) {
-        videoRef.current.srcObject = null;
+      if (videoElement) {
+        videoElement.srcObject = null;
       }
     };
   }, [constraints]);
