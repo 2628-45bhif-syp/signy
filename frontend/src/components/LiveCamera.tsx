@@ -1,8 +1,10 @@
 import { memo, useCallback, useRef, useState } from 'react';
 import { Cpu, Layers, Loader2, AlertCircle } from 'lucide-react';
 import { useCamera } from '../hooks/useCamera';
+import { useFacialExpression } from '../hooks/useFacialExpression';
 import { useTracker } from '../hooks/useTracker';
 import type { TrackingDelegate } from '../tracking/types';
+import { FacialExpressionPanel } from './FacialExpressionPanel';
 import { HandCoordinates } from './HandCoordinates';
 
 interface CameraControlsBarProps {
@@ -72,6 +74,8 @@ export function LiveCamera() {
     lastFrame,
   } = useTracker(videoRef, canvasRef, { drawSkeleton: showSkeleton });
 
+  const facialExpression = useFacialExpression(lastFrame);
+
   if (cameraError) {
     return (
       <div className="camera-card">
@@ -125,6 +129,7 @@ export function LiveCamera() {
       </div>
 
       <HandCoordinates frame={lastFrame} />
+      <FacialExpressionPanel state={facialExpression} />
     </>
   );
 }
