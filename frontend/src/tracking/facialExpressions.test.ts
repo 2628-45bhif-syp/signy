@@ -342,6 +342,7 @@ describe('scoreStaticExpressions', () => {
         tone,
         scores,
         headShakeActive: false,
+        confidence: 0.8,
       };
 
       expect(state.sentenceType).toBe('question');
