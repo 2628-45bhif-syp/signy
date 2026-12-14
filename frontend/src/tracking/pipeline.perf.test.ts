@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createHolisticTracker, createTracker } from './createTracker';
 import { drawFrame } from './drawFrame';
+import { createFacialStateClassifier } from './facialStateClassifier';
 import { selectHandPoint, selectHeadPoint } from './hands';
 import {
   formatPipelineSummaryTable,
@@ -106,10 +107,13 @@ describe('Camera & Tracking Pipeline Performance Benchmark (#16)', () => {
           totalMs: [],
         };
 
+        const facialClassifier = createFacialStateClassifier();
+
         let framesWithFace = 0;
         let framesWithBlendshapes = 0;
         let framesWithPose = 0;
         let framesWithHands = 0;
+        let framesWithExpression = 0;
 
         for (let i = 0; i < totalFrames; i++) {
           await seekVideo(sourceVideo, (i * 1) / 30);
@@ -123,6 +127,7 @@ describe('Camera & Tracking Pipeline Performance Benchmark (#16)', () => {
           selectHeadPoint(frame);
           selectHandPoint(frame, 'left');
           selectHandPoint(frame, 'right');
+          const facialState = facialClassifier.update(frame);
           const t2 = performance.now();
 
           drawFrame(canvas, frame);
@@ -138,6 +143,7 @@ describe('Camera & Tracking Pipeline Performance Benchmark (#16)', () => {
             if (frame.blendshapes.length === 52) framesWithBlendshapes++;
             if (frame.pose.length === 33) framesWithPose++;
             if (frame.leftHand.length === 21 || frame.rightHand.length === 21) framesWithHands++;
+            if (facialState !== null) framesWithExpression++;
           }
         }
 
@@ -145,7 +151,7 @@ describe('Camera & Tracking Pipeline Performance Benchmark (#16)', () => {
         const report = formatPipelineSummaryTable(summary, tracker.delegate);
         console.info(`\n[Parallel 3-Worker Pipeline]\n${report}\n`);
         console.info(
-          `Detections (of ${MEASURED_FRAMES}): face(478)=${framesWithFace}, blendshapes(52)=${framesWithBlendshapes}, pose(33)=${framesWithPose}, hands(21)=${framesWithHands}`,
+          `Detections (of ${MEASURED_FRAMES}): face(478)=${framesWithFace}, blendshapes(52)=${framesWithBlendshapes}, pose(33)=${framesWithPose}, hands(21)=${framesWithHands}, expression=${framesWithExpression}`,
         );
 
         expect(summary.total.count).toBe(MEASURED_FRAMES);
@@ -153,6 +159,7 @@ describe('Camera & Tracking Pipeline Performance Benchmark (#16)', () => {
         expect(framesWithBlendshapes).toBeGreaterThan(0);
         expect(framesWithPose).toBeGreaterThan(0);
         expect(framesWithHands).toBeGreaterThan(0);
+        expect(framesWithExpression).toBeGreaterThan(0);
 
         expect(summary.mapping.p95).toBeLessThan(FRAME_BUDGET_MS);
         expect(summary.draw.p95).toBeLessThan(FRAME_BUDGET_MS);
