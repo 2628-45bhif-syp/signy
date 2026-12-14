@@ -22,6 +22,8 @@ export interface FacialExpressionState {
   tone: EmotionalTone;
   scores: StaticBlendshapeScores;
   headShakeActive: boolean;
+  /** Strength in `[0, 1]` of the cue that decided `sentenceType` / `tone`. */
+  confidence: number;
 }
 
 /**

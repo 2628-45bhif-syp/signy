@@ -15,6 +15,7 @@ const state = (
   tone,
   scores: { question: 0, positive: 0, urgent: 0 },
   headShakeActive: sentenceType === 'negation',
+  confidence: 1,
 });
 
 describe('FacialExpressionPanel', () => {
